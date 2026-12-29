@@ -1,4 +1,4 @@
-# 3D Room Impulse Response Estimator v.2.1
+# 3D Room Impulse Response Estimator v.2.2
 
 Estimate the acoustic impulse response of a virtual space from a 3D model, a sound source and one or more receivers. It runs entirely in the browser, from a single HTML file.
 
@@ -58,6 +58,8 @@ OBJ, STL, PLY, GLB, DAE, 3MF, 3DS, FBX and USDZ. 3DS and FBX import has not been
 
 A PLY with points and no faces, such as a phone scan, is wrapped in a closed surface automatically. Doors and other gaps become fully absorbing. Adjust the cell size, minimum points per cell and triangle count, then press **Build surface** again.
 
+Scanners often miss patches of floor and ceiling. **Fill gaps in the scanned floor and ceiling** closes the ones that are fully surrounded, because sound would otherwise vanish through them and weaken flutter and reverberation. Doors stay open. Turn it off if the space has a real skylight, oculus or pit.
+
 ### Open and semi-open spaces
 
 **Openness allowed** controls what counts as an enclosed volume. At 0% only sealed rooms are found. The default of 35% suits rooms with open doors and roofless spaces.
@@ -102,7 +104,7 @@ To reproduce the flutter echo between a dome and a floor:
 
 1. Apply **Flat floor…**, then **Smooth scanned dome**.
 2. Give both hard materials with low scattering, about 0.01 for large smooth surfaces. Scattering quickly weakens flutter.
-3. Place the source and the receiver near the centre of the dome.
+3. Flutter is strongest when the listener is the one who claps: place the receiver about 0.5 m from the source. It remains audible elsewhere, but weaker.
 4. In **Settings**, set **Repeating echoes** to **Fine**.
 
 ### Repair and simplify
