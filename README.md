@@ -19,6 +19,7 @@ By the Acoustic Heritage Collective.
 - Draws the rays and reflections in the 3D viewer.
 - Exports mono, binaural and Ambisonic impulse responses, for one receiver or a whole listening grid.
 - Plays your own audio in the space.
+- Maps the sound level on any surface, in total and by third octave.
 
 ![An amphitheatre with a listening grid on the seats, coloured by sound level](docs/grid.png)
 
@@ -154,6 +155,20 @@ The cost grows roughly with the fourth power of frequency and with the size of t
 
 **Estimate time** gives a forecast before you commit to a long calculation. **Calculate** becomes **Cancel** while it runs.
 
+## SPL map
+
+![Level map of a room at 50 Hz, with the pattern of its resonances](docs/spl-map.png)
+
+The **SPL map** tab colours a surface by sound level. It is calculated only when you press **Calculate SPL map**, and does not need an impulse response.
+
+- **Surface:** a horizontal plane, a vertical section, a plane that follows the floor or seating, or the surfaces you select. Up to 8,000 cells, 0.5 m by default.
+- **Level:** by default 0 dB is the direct sound 1 m from the source, for the band shown. In a reverberant space the level can stay above 0 dB, because reflections add up. You can switch to absolute SPL.
+- **Bands:** total, total A-weighted, or any third octave from 20 Hz to 20 kHz. Totals are weighted by the source spectrum. Changing the band or the source levels needs no new calculation.
+- **View:** automatic or fixed colour range, level lines and the value under the pointer.
+- **Export:** image, or CSV with every cell and band.
+
+Low bands use the wave calculation when the space allows it, which shows resonance patterns. Higher bands add energy without interference. Material absorption is given by octave and interpolated to third octaves.
+
 ## Results and export
 
 The results panel shows level, G, EDT, T20, T30, C50, C80, D50 and Ts by octave band. Grids are coloured by the parameter you choose.
@@ -210,6 +225,7 @@ The results panel shows level, G, EDT, T20, T30, C50, C80, D50 and Ts by octave 
 | Wave solver, sound level in free field | within 0.6 dB up to 400 Hz | 1/r law |
 | Wave solver, decay of a room mode, aligned and rotated grids | within 2% | modal theory |
 | Acoustic mirror, pressure at the focus at 250 Hz | 0.17 to 0.19 | 0.19 (diffraction theory) |
+| SPL map against the impulse response at the same point, 500 Hz to 16 kHz | within 0.2 dB | app table |
 | Flutter between two parallel planes, detected echoes | within 0.011 ms, 0.05 dB on average | exact image sources |
 
 It has not yet been compared with measurements or with other acoustic software.
@@ -218,6 +234,7 @@ It has not yet been compared with measurements or with other acoustic software.
 
 - Above the wave limit there is no diffraction, so sound behind obstacles is too weak at mid and high frequencies.
 - The source is omnidirectional.
+- The SPL map does not apply the diffraction limit at a sharp focus above the wave limit.
 - Binaural output has no ears or torso, so front, back and height are hard to tell apart. For personal or measured heads, decode the Ambisonic files with other software.
 - Free-form curves are approximate. Scanned walls that are not smoothed still reflect as facets.
 - Sound does not pass through walls.
