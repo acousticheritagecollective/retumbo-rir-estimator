@@ -1,4 +1,4 @@
-# 3D Room Impulse Response Estimator v.2
+# 3D Room Impulse Response Estimator v.2.1
 
 Estimate the acoustic impulse response of a virtual space from a 3D model, a sound source and one or more receivers. It runs entirely in the browser, from a single HTML file.
 
@@ -159,7 +159,7 @@ The cost grows roughly with the fourth power of frequency and with the size of t
 
 ![Level map of a room at 50 Hz, with the pattern of its resonances](docs/spl-map.png)
 
-The **SPL map** tab colours a surface by sound level. It is calculated only when you press **Calculate SPL map**, and does not need an impulse response.
+The **SPL map** tab colours a surface by sound level. It is calculated only when you press **SPL map** above the viewer or **Calculate SPL map** in the tab, and does not need an impulse response.
 
 - **Surface:** a horizontal plane, a vertical section, a plane that follows the floor or seating, or the surfaces you select. Up to 8,000 cells, 0.5 m by default.
 - **Level:** by default 0 dB is the direct sound 1 m from the source, for the band shown. In a reverberant space the level can stay above 0 dB, because reflections add up. You can switch to absolute SPL.
