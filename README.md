@@ -1,6 +1,12 @@
-# 3D Room Impulse Response Estimator v.2.2
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/retumbo-logo-white.svg"><img src="docs/brand/retumbo-logo-black.svg" alt="Retumbo, acoustics for the masses" width="460"></picture>
+
+# Retumbo
+
+**Acoustics for the masses.** 3D room impulse response estimator, v.2.2.
 
 Estimate the acoustic impulse response of a virtual space from a 3D model, a sound source and one or more receivers. It runs entirely in the browser, from a single HTML file.
+
+*Retumbo* is Spanish for the deep, rolling echo of a large space.
 
 It is made for spaces with a sound of their own: domes, tunnels, mines, churches, prison cells, reverberation chambers, industrial halls, acoustic mirrors and installations. The aim is an impulse response that keeps what makes each place particular, such as flutter, focusing and resonances. Standard parameters are included as a check.
 
@@ -30,10 +36,12 @@ By the Acoustic Heritage Collective.
 There is nothing to build or install.
 
 - **On your computer:** open `index.html` in a recent desktop browser with WebGL 2.
-- **On a web host:** upload `index.html` to any folder, for example `/estimator/`.
+- **On a web host:** upload `index.html` to any folder, for example `/retumbo/`.
 - **On GitHub Pages:** publish the branch that contains `index.html`.
 
 The logo, icon, font, 3D library and sample models are embedded in the file. Models and results stay in your browser and are never uploaded.
+
+For when to use each option, tips and five worked cases, see the [user guide (PDF)](docs/User_Guide.pdf).
 
 ## Quick start
 
@@ -264,4 +272,4 @@ Built with [three.js](https://threejs.org) (MIT) and set in IBM Plex Sans Conden
 
 Released under the [MIT License](LICENSE). You may use, change and share it, including commercially, as long as you keep the copyright and licence notice.
 
-The Acoustic Heritage Collective name, logo and icon are not covered by the MIT License. Please replace them if you publish a modified version. The embedded library and font keep their own licences, listed in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
+The Retumbo and Acoustic Heritage Collective names, logos and icons are not covered by the MIT License. Please replace them if you publish a modified version. The embedded library and font keep their own licences, listed in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
