@@ -2,7 +2,7 @@
 
 # Retumbo
 
-**Acoustics for the masses.** 3D room impulse response estimator, v.2.3.
+**Acoustics for the masses.** 3D room impulse response estimator, v.2.4.
 
 Estimate the acoustic impulse response of a virtual space from a 3D model, a sound source and one or more receivers. It runs entirely in the browser, from a single HTML file.
 
@@ -112,7 +112,7 @@ Scan noise tilts the small facets of a dome, which breaks up its focusing. **Smo
 To reproduce the flutter echo between a dome and a floor:
 
 1. Apply **Flat floor…**, then **Smooth scanned dome**.
-2. Give both hard materials with low scattering, about 0.01 for large smooth surfaces. Scattering quickly weakens flutter.
+2. Give both hard materials with low scattering, about 0.01 for large smooth surfaces. Scattering quickly weakens flutter. For vaults and bridges, start with **Smooth vault (flutter)** and **Calm water**.
 3. Flutter is strongest when the listener is the one who claps: place the receiver about 0.5 m from the source. It remains audible elsewhere, but weaker.
 4. In **Settings**, set **Repeating echoes** to **Fine**.
 
@@ -127,9 +127,9 @@ To reproduce the flutter echo between a dome and a floor:
 
 ## Materials
 
-Presets include concrete, brick, stone, marble, plaster, wood, glass, grass, soil, sand, water, carpet, seated audience, rock, polished concrete and steel plate, plus absorbers at 0.95 and 1.00. Each has absorption in nine octave bands, from 63 Hz to 16 kHz, and one scattering value.
+Presets include concrete, brick, stone, marble, plaster, wood, glass, grass, soil, sand, water, carpet, seated audience, rock, polished concrete, steel plate, smooth vault and calm water, plus absorbers at 0.95 and 1.00. Each has absorption in nine octave bands, from 63 Hz to 16 kHz, and one scattering value.
 
-The absorption presets are typical textbook figures and the scattering values are estimates. Replace both with measured data when you have it. Unassigned surfaces use an absorption of 0.10.
+The absorption presets are typical textbook figures and the scattering values are estimates. Replace both with measured data when you have it. Unassigned surfaces use an absorption and a scattering of 0.10, which hides flutter. The app warns you when part of the model has no material.
 
 ## Source and receivers
 
