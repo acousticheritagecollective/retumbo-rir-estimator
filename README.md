@@ -2,7 +2,7 @@
 
 # Retumbo
 
-**Acoustics for the masses.** 3D room impulse response estimator, v.2.2.
+**Acoustics for the masses.** 3D room impulse response estimator, v.2.3.
 
 Estimate the acoustic impulse response of a virtual space from a 3D model, a sound source and one or more receivers. It runs entirely in the browser, from a single HTML file.
 
@@ -25,7 +25,8 @@ By the Acoustic Heritage Collective.
 - Draws the rays and reflections in the 3D viewer.
 - Exports mono, binaural and Ambisonic impulse responses, for one receiver or a whole listening grid.
 - Plays your own audio in the space.
-- Maps the sound level on any surface, in total and by third octave.
+- Maps the sound level on any surface, in total, by third octave or for a pure tone of any frequency.
+- Finds the main resonance frequencies of the space, with their note and decay time.
 
 ![An amphitheatre with a listening grid on the seats, coloured by sound level](docs/grid.png)
 
@@ -132,7 +133,9 @@ The absorption presets are typical textbook figures and the scattering values ar
 
 ## Source and receivers
 
-**Source signals:** Dirac impulse, white noise, loud voice, medium voice and custom. Each has a level per third octave from 20 Hz to 20 kHz, and you can edit every band. The voices follow the ANSI S3.5 speech spectra from 160 Hz to 8 kHz, and are extrapolated outside that range. Dirac and white noise are both spectrally flat, so they give the same impulse response.
+**Source signals:** Dirac impulse, white noise, loud voice, medium voice, custom and pure tone. Except for the tone, each has a level per third octave from 20 Hz to 20 kHz, and you can edit every band. The voices follow the ANSI S3.5 speech spectra from 160 Hz to 8 kHz, and are extrapolated outside that range. Dirac and white noise are both spectrally flat, so they give the same impulse response.
+
+**Pure tone:** type any frequency from 12 Hz to 20 kHz, for example 140 Hz. The SPL map then shows the standing waves of that tone, **Listen** plays it in the space, and **Export this audio** saves what you hear. The results show its level at the receiver. **Export WAV** keeps the neutral impulse response.
 
 **Receiver types:**
 
@@ -179,6 +182,20 @@ The **SPL map** tab colours a surface by sound level. It is calculated only when
 
 Low bands use the wave calculation when the space allows it, which shows resonance patterns. Higher bands add energy without interference. Material absorption is given by octave and interpolated to third octaves.
 
+### Pure tone maps
+
+Choose **Pure tone** as the signal and type a frequency. The map is the steady level once the tone has filled the space. The cells are made smaller if needed, to at least ten per wavelength within the limit of 8,000 cells.
+
+The highest frequency depends on the size of the space. In our tests it was at least 400 Hz in a room of 8 × 6 m, and between 140 and 400 Hz in a chapel of 1,200 m³. If the tone is too high, the app says so and shows the average level of its third octave.
+
+## Resonances
+
+![Resonances of a brick room](docs/resonances.png)
+
+The **Resonances** tab excites the whole space with waves and lists the frequencies that ring, with the nearest note, how far each one stands above its neighbours, and its decay time. Press one to see its map. The list can be exported as CSV and is saved in the session.
+
+The result does not depend on where you put the source, except in open spaces. Single resonances are clear only at low frequencies. The tab shows the frequency above which they overlap. Open spaces may have none.
+
 ## Results and export
 
 The results panel shows level, G, EDT, T20, T30, C50, C80, D50 and Ts by octave band. Grids are coloured by the parameter you choose.
@@ -218,7 +235,7 @@ The results panel shows level, G, EDT, T20, T30, C50, C80, D50 and Ts by octave 
 
 ## How it is calculated
 
-1. **Low frequencies** are solved with a finite-difference model of the wave equation, compiled to WebAssembly. Wall absorption varies with frequency, and slanted walls are corrected for the stepped grid.
+1. **Low frequencies** are solved with a finite-difference model of the wave equation, compiled to WebAssembly. Wall absorption varies with frequency, and slanted walls are corrected for the stepped grid. The grid is aligned with the main walls so that resonances fall at the right frequency.
 2. **Direct sound and early mirror reflections** above that limit are exact image sources, including visibility checks.
 3. **Repeating echoes** of any order are traced with mirror-only rays. Arrivals that many rays agree on keep their exact time, which preserves flutter. At a sharp focus, their level follows the diffraction limit of each band.
 4. **The remaining late and scattered energy** is traced with rays in nine octave bands, together with its direction of arrival.
@@ -234,7 +251,9 @@ The results panel shows level, G, EDT, T20, T30, C50, C80, D50 and Ts by octave 
 | T30 of a barrel-vaulted hall treated as a true curve, absorption 0.05 | 5.4 to 5.6 s | 5.4 s (Eyring) |
 | Wave solver, sound level in free field | within 0.6 dB up to 400 Hz | 1/r law |
 | Wave solver, decay of a room mode, aligned and rotated grids | within 2% | modal theory |
-| Acoustic mirror, pressure at the focus at 250 Hz | 0.17 to 0.19 | 0.19 (diffraction theory) |
+| Acoustic mirror, pressure at the focus at 250 Hz | within about 1 dB | diffraction theory |
+| Resonances of a 10 × 8 × 5 m room, first 14 found | within 0.4% | modal theory |
+| Pure tone map against the impulse response at the same point, six tones from 30 to 97 Hz | within about 2 dB | app result |
 | SPL map against the impulse response at the same point, 500 Hz to 16 kHz | within 0.2 dB | app table |
 | Flutter between two parallel planes, detected echoes | within 0.011 ms, 0.05 dB on average | exact image sources |
 
@@ -242,6 +261,7 @@ It has not yet been compared with measurements or with other acoustic software.
 
 ## Limitations
 
+- The level of a pure tone changes a lot with small changes in position, geometry or temperature, as it does in a real space. Near a silence, read the map as a pattern and not as an exact value.
 - Above the wave limit there is no diffraction, so sound behind obstacles is too weak at mid and high frequencies.
 - The source is omnidirectional.
 - The SPL map does not apply the diffraction limit at a sharp focus above the wave limit.
